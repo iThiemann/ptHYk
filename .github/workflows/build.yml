@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build .\HyperKeyCommandPalleteExtension.sln -c Release -p:Platform=x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HyperKeyCommandPalleteExtension-x64
+          path: HyperKeyCommandPalleteExtension\bin\x64\Release\
